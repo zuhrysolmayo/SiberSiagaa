@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiberSiaga – Toolkit Keamanan Digital Mahasiswa</title>
+<meta name="claude:search" content="Toolkit keamanan digital berbahasa Indonesia untuk mahasiswa. Isinya penguji kekuatan password, pembuat passphrase, pemeriksa tautan mencurigakan, kuis phishing, checklist keamanan akun, dan panduan darurat akun diretas. Tampilan minimalis dengan animasi halus, mendukung mode terang dan gelap.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F5F7FB;--surf:#FFFFFF;--ink:#0F1B33;--mut:#5A6784;--line:#E1E6F0;--acc:#2748C9;--accfg:#FFFFFF;--soft:#EBEFFB;--warn:#B45F06;--ok:#17803D;--bad:#C62828;--hl:#FFD25E;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0B1220;--surf:#121C30;--ink:#E9EEF9;--mut:#98A6C3;--line:#223152;--acc:#7C9BFF;--accfg:#0B1220;--soft:#18264A;--warn:#F2A33A;--ok:#4CC27A;--bad:#FF7B7B}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0B1220;--surf:#121C30;--ink:#E9EEF9;--mut:#98A6C3;--line:#223152;--acc:#7C9BFF;--accfg:#0B1220;--soft:#18264A;--warn:#F2A33A;--ok:#4CC27A;--bad:#FF7B7B}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Figtree,system-ui,sans-serif;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:20}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.12;margin:0;letter-spacing:-.01em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:19;display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:14px 5vw;background:color-mix(in srgb,var(--surf) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav b{font:600 20px Fraunces,Georgia,serif;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav b svg{width:20px;height:20px;color:var(--acc)}
+nav a{color:var(--mut);text-decoration:none;font-weight:500;font-size:15px;transition:color .2s}
+nav a:hover,nav a:focus-visible{color:var(--acc);outline:none}
+.ico{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-size:14px}
+.ico:hover{background:var(--soft);color:var(--acc)}
+main{max-width:1000px;margin:0 auto;padding:0 5vw 56px}
+.hero{padding:72px 0 40px;display:grid;gap:48px;grid-template-columns:1.05fr 1fr;align-items:center;position:relative}
+.hero::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-40px;border-radius:50%;background:radial-gradient(circle,var(--soft),transparent 68%);z-index:-1;animation:drift 14s ease-in-out infinite alternate}
+.hero h1{font-size:clamp(34px,5.6vw,56px)}
+.hero p{color:var(--mut);max-width:44ch;margin:18px 0 0}
+.seq{opacity:0;transform:translateY(14px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
+.seq:nth-child(2){animation-delay:.12s}.seq:nth-child(3){animation-delay:.24s}
+.hero>.panel{animation-delay:.3s}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 1px 2px rgba(15,27,51,.04),0 12px 32px -18px rgba(15,27,51,.18)}
+label{font-weight:600;display:block;margin-bottom:8px;font-size:15px}
+.field{position:relative}
+input[type=text],input[type=password]{width:100%;font:500 18px Figtree,sans-serif;padding:13px 70px 13px 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:5px 10px;font-size:13px;border-width:1px}
+.bar{height:6px;background:var(--line);border-radius:6px;margin:16px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--bad);border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1),background .4s}
+#verdict{font-weight:600}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--mut);font-size:14px}
+#tips{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+#tips li{animation:rise .35s forwards;opacity:0}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+section{padding:72px 0 0}
+section>h2{font-size:32px;margin-bottom:8px}
+section>p.lead{color:var(--mut);margin:0 0 26px;max-width:58ch}
+.grid{display:grid;gap:22px;grid-template-columns:1fr 1fr}
+h3{font-size:21px;margin-bottom:6px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+button{font:600 15px Figtree,sans-serif;padding:9px 18px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+button:hover{background:var(--acc);color:var(--accfg)}
+button:active{transform:scale(.96)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+button.solid{background:var(--acc);color:var(--accfg)}
+button.solid:hover{filter:brightness(1.1)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.gen{font:500 19px Figtree,sans-serif;padding:14px 16px;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;word-break:break-all;min-height:56px;display:flex;align-items:center}
+.gen.flip{animation:flip .45s}
+@keyframes flip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+input[type=range]{width:100%;accent-color:var(--acc);margin:6px 0 0}
+.chk{font-size:14px;font-weight:600;color:var(--ok);opacity:0;transition:opacity .3s}
+.chk.on{opacity:1}
+.res{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--bg);border-left:4px solid var(--line);font-size:15px;animation:flip .4s}
+.res.ok{border-color:var(--ok)}.res.mid{border-color:var(--warn)}.res.bad{border-color:var(--bad)}
+.res ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.msg{border-left:4px solid var(--acc);padding:12px 16px;background:var(--bg);border-radius:0 12px 12px 0;margin:14px 0;font-size:15px;animation:flip .4s}
+.msg small{display:block;color:var(--mut);margin-bottom:4px}
+.dots{display:flex;gap:6px;margin-bottom:6px}
+.dots i{width:22px;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--acc)}
+.fb{margin-top:12px;font-size:14px;font-weight:600;animation:flip .35s}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-weight:400;margin:0;cursor:pointer}
+.check:last-child{border:0}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--acc)}
+.check span{transition:color .25s}
+.check input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--line)}
+.ring{display:flex;align-items:center;gap:20px}
+.ring svg{width:92px;height:92px;flex:none;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .t{stroke:var(--line)}
+.ring .v{stroke:var(--acc);stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+#prog{font:400 26px Fraunces,Georgia,serif}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+details:last-child{border:0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:20px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details[open]>div{animation:flip .35s}
+details ol{margin:0 0 14px;padding-left:20px;color:var(--mut);font-size:15px}
+details li{margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:26px 5vw;color:var(--mut);font-size:14px;text-align:center}
+@media (max-width:760px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:40px;gap:32px}section{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.seq,#tips li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav>
+<b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>SiberSiaga</b>
+<a href="#password">Password</a><a href="#alat">Alat</a><a href="#phishing">Phishing</a><a href="#checklist">Checklist</a><a href="#darurat">Darurat</a>
+<button class="ico" id="theme" type="button" aria-label="Ganti tema">Tema</button>
+</nav>
+<main>
+<div class="hero" id="password">
+<div>
+<h1 class="seq">Seberapa kuat password akunmu hari ini?</h1>
+<p class="seq">Toolkit keamanan digital untuk mahasiswa Universitas Sriwijaya: uji password, kenali pesan penipuan, dan amankan akun kampus serta media sosialmu.</p>
+</div>
+<div class="panel seq">
+<label for="pw">Ketik password untuk diuji</label>
+<div class="field"><input type="password" id="pw" autocomplete="off" spellcheck="false" placeholder="mis. kopi-susu-Indralaya-2026"><button type="button" class="ico eye" id="eye">Lihat</button></div>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<div class="meta"><span id="verdict" aria-live="polite">Belum ada input</span><span id="crack"></span></div>
+<ul id="tips"></ul>
+<p class="note">Pengujian berjalan di perangkatmu saja; password tidak dikirim atau disimpan. Gunakan contoh, bukan password aslimu.</p>
+</div>
+</div>
+
+<section id="alat">
+<h2>Alat bantu</h2>
+<p class="lead">Buat passphrase yang mudah diingat, dan periksa tautan sebelum kamu mengkliknya.</p>
+<div class="grid">
+<div class="panel">
+<h3>Pembuat passphrase</h3>
+<p class="sub">Rangkaian kata acak lebih kuat dan lebih mudah diingat daripada simbol acak.</p>
+<div class="gen" id="gen" aria-live="polite"></div>
+<label for="wn" style="margin-top:14px">Jumlah kata: <span id="wnv">4</span></label>
+<input type="range" id="wn" min="3" max="6" value="4">
+<div class="row"><button type="button" class="solid" id="regen">Buat baru</button><button type="button" id="copy">Salin</button><span class="chk" id="copied" aria-live="polite">Tersalin</span></div>
+</div>
+<div class="panel">
+<h3>Pemeriksa tautan</h3>
+<p class="sub">Tempel alamat tautan untuk dicek ciri-ciri mencurigakannya. Tidak ada data yang dikirim.</p>
+<label for="url" class="sr" style="position:absolute;left:-9999px">Alamat tautan</label>
+<input type="text" id="url" style="padding-right:15px" placeholder="mis. http://unsri-beasiswa.xyz/login" autocomplete="off" spellcheck="false">
+<div class="row"><button type="button" class="solid" id="scan">Periksa</button></div>
+<div id="scanres"></div>
+</div>
+</div>
+</section>
+
+<section id="phishing">
+<h2>Uji phishing: asli atau penipuan?</h2>
+<p class="lead">Baca pesan berikut lalu tentukan. Ini simulasi untuk latihan.</p>
+<div class="panel" id="quiz"></div>
+</section>
+
+<section id="checklist">
+<h2>Checklist keamanan akun</h2>
+<p class="lead">Centang langkah yang sudah kamu lakukan. Progresmu diingat di browser ini.</p>
+<div class="grid">
+<div class="panel" id="list"></div>
+<div class="panel"><div class="ring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="t" cx="40" cy="40" r="34"/><circle class="v" id="arc" cx="40" cy="40" r="34"/></svg><div><div id="prog">0 dari 6 selesai</div><p class="note" id="progmsg" style="margin:6px 0 0">Mulai dari langkah yang paling mudah: aktifkan verifikasi dua langkah.</p></div></div></div>
+</div>
+</section>
+
+<section id="darurat">
+<h2>Akun terasa diretas?</h2>
+<p class="lead">Tenang dan kerjakan berurutan. Pilih situasi yang paling sesuai.</p>
+<div class="panel">
+<details><summary>Saya sudah terlanjur klik tautan mencurigakan</summary><div><ol><li>Tutup halaman tersebut dan jangan isi data apa pun.</li><li>Ganti password akun yang mungkin terdampak dari perangkat yang aman.</li><li>Keluarkan semua sesi login (log out dari semua perangkat).</li><li>Pindai perangkat dengan antivirus, lalu pantau notifikasi login baru.</li></ol></div></details>
+<details><summary>Saya sudah memasukkan password di situs palsu</summary><div><ol><li>Segera ganti password akun itu dan akun lain yang memakai password sama.</li><li>Aktifkan verifikasi dua langkah jika belum.</li><li>Periksa aturan penerusan email dan perangkat yang tertaut ke akun.</li><li>Laporkan ke admin layanan TI kampus agar tautan palsu bisa diblokir.</li></ol></div></details>
+<details><summary>Akun media sosial saya diambil alih</summary><div><ol><li>Gunakan fitur pemulihan akun resmi dari platform terkait.</li><li>Beri tahu teman bahwa pesan dari akunmu mungkin penipuan.</li><li>Setelah pulih, ganti password, aktifkan verifikasi dua langkah, dan cabut aplikasi pihak ketiga.</li></ol></div></details>
+<details><summary>Saya sudah membagikan PIN atau data perbankan</summary><div><ol><li>Hubungi bank lewat nomor resmi di kartu atau aplikasi, lalu blokir kartu dan ganti PIN.</li><li>Simpan bukti percakapan dan transaksi sebagai bahan laporan.</li><li>Jangan membalas pelaku yang menawarkan bantuan pemulihan dana.</li></ol></div></details>
+</div>
+</section>
+
+<section id="tentang">
+<h2>Tentang prototype</h2>
+<p class="lead">Prototype tugas akhir Pengantar Teknologi Informasi 2026, Jurusan Teknik Informatika, Fakultas Ilmu Komputer, Universitas Sriwijaya.</p>
+</section>
+</main>
+<footer>SiberSiaga – prototype edukasi. Konten tidak menggantikan layanan resmi keamanan kampus.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+try{const t=localStorage.getItem("ss-theme");if(t)root.setAttribute("data-theme",t)}catch(e){}
+$("theme").addEventListener("click",()=>{
+const dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+const n=dark?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("ss-theme",n)}catch(e){}});
+
+/* Password */
+const common=["password","123456","qwerty","admin","unsri","sriwijaya","12345678","iloveyou"];
+function fmt(sec){
+if(sec<1)return"kurang dari 1 detik";
+if(sec<60)return Math.round(sec)+" detik";
+if(sec<3600)return Math.round(sec/60)+" menit";
+if(sec<86400)return Math.round(sec/3600)+" jam";
+if(sec<2592000)return Math.round(sec/86400)+" hari";
+const y=sec/31536000;
+if(y<1)return Math.round(sec/2592000)+" bulan";
+if(y<1000)return Math.round(y)+" tahun";
+if(y<1e6)return"ribuan tahun";
+return"jutaan tahun lebih"}
+$("eye").addEventListener("click",()=>{const p=$("pw"),h=p.type==="password";p.type=h?"text":"password";$("eye").textContent=h?"Sembunyi":"Lihat"});
+$("pw").addEventListener("input",e=>{
+const p=e.target.value,tips=[];let s=0;
+if(!p){$("fill").style.width="0";$("verdict").textContent="Belum ada input";$("crack").textContent="";$("tips").innerHTML="";return}
+if(p.length>=12)s+=2;else if(p.length>=8)s+=1;else tips.push("Gunakan minimal 12 karakter.");
+if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s+=1;else tips.push("Campur huruf besar dan kecil.");
+if(/\d/.test(p))s+=1;else tips.push("Tambahkan angka.");
+if(/[^A-Za-z0-9]/.test(p))s+=1;else tips.push("Tambahkan simbol atau tanda hubung.");
+const bad=common.some(w=>p.toLowerCase().includes(w));
+if(bad){s=Math.max(0,s-3);tips.push("Hindari kata umum seperti nama kampus atau urutan angka.")}
+const lv=[["Sangat lemah","#C62828"],["Lemah","#C62828"],["Cukup","#B45F06"],["Baik","#B45F06"],["Kuat","#17803D"],["Sangat kuat","#17803D"]][Math.min(s,5)];
+$("fill").style.width=(Math.min(s,5)+1)/6*100+"%";$("fill").style.background=lv[1];
+$("verdict").textContent="Kekuatan: "+lv[0];
+let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=32;
+const sec=bad?0.5:Math.pow(pool,p.length)/2/1e10;
+$("crack").textContent="Perkiraan retas: "+fmt(sec);
+$("tips").innerHTML=tips.map(t=>"<li>"+t+"</li>").join("");
+});
+
+/* Passphrase */
+const W="kopi laut senja bukit hujan pelita sungai kabut rimba ombak tenun melati batu angin teras pantai lentera awan jalan padi kelapa pasar nelayan bintang cahaya mangga ladang sawah gunung embun layar dermaga kapal harimau cendana rotan songket pempek jembatan musi pulau karang bambu tembikar durian rindu fajar cemara kenari mawar lembah sabana tebing pelangi samudra".split(" ");
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function make(){const n=+$("wn").value,ws=[];for(let i=0;i<n;i++){let w=W[rnd(W.length)];if(i===rnd(n))w=w[0].toUpperCase()+w.slice(1);ws.push(w)}
+const g=$("gen");g.textContent=ws.join("-")+"-"+(10+rnd(90));g.classList.remove("flip");void g.offsetWidth;g.classList.add("flip");$("wnv").textContent=n}
+$("regen").addEventListener("click",make);$("wn").addEventListener("input",make);make();
+$("copy").addEventListener("click",async()=>{const c=$("copied");
+try{await navigator.clipboard.writeText($("gen").textContent);c.textContent="Tersalin"}catch(e){c.textContent="Salin manual"}
+c.classList.add("on");setTimeout(()=>c.classList.remove("on"),1800)});
+
+/* Pemeriksa tautan */
+$("scan").addEventListener("click",scan);$("url").addEventListener("keydown",e=>{if(e.key==="Enter")scan()});
+function scan(){
+const raw=$("url").value.trim(),out=$("scanres");
+if(!raw){out.innerHTML="";return}
+let u;try{u=new URL(/^[a-z]+:\/\//i.test(raw)?raw:"https://"+raw)}catch(e){out.innerHTML='<div class="res bad">Format tautan tidak valid. Periksa kembali alamatnya.</div>';return}
+const h=u.hostname.toLowerCase(),fl=[];
+if(u.protocol==="http:")fl.push("Tidak memakai HTTPS, koneksi tidak terenkripsi.");
+if(/^\d{1,3}(\.\d{1,3}){3}$/.test(h))fl.push("Memakai alamat IP, bukan nama domain.");
+if(raw.includes("@"))fl.push("Mengandung simbol @ yang bisa menyamarkan tujuan sebenarnya.");
+if(h.includes("xn--"))fl.push("Memakai karakter khusus (punycode) yang bisa menyerupai domain asli.");
+if(/\.(xyz|top|click|live|icu|work|zip|rest|cfd)$/.test(h))fl.push("Memakai domain akhiran yang sering disalahgunakan.");
+if(/(^|\.)(bit\.ly|tinyurl\.com|s\.id|t\.co|cutt\.ly|is\.gd)$/.test(h))fl.push("Tautan pendek, tujuan akhirnya tersembunyi.");
+if((h.match(/-/g)||[]).length>=3)fl.push("Terlalu banyak tanda hubung di nama domain.");
+if(h.split(".").length>=5)fl.push("Terlalu banyak subdomain.");
+const campus=/(^|\.)unsri\.ac\.id$/.test(h);
+if(/unsri|sriwijaya|simak/.test(h)&&!campus)fl.push("Menyebut nama kampus tetapi bukan domain resmi unsri.ac.id.");
+if(/(verifikasi|login|secure|akun|beasiswa|hadiah|klaim|blokir)/.test(h)&&!campus)fl.push("Kata pancingan pada domain: verifikasi, login, hadiah, atau sejenisnya.");
+const c=fl.length?(fl.length>=3?"bad":"mid"):"ok";
+const t=c==="ok"?"Tidak ditemukan ciri mencurigakan":c==="mid"?"Waspada, ada ciri mencurigakan":"Berisiko tinggi, sebaiknya jangan dibuka";
+out.innerHTML='<div class="res '+c+'"><b></b><ul></ul><div class="note">Pemeriksaan ini berbasis ciri umum, bukan jaminan keamanan.</div></div>';
+out.querySelector("b").textContent=t+" ("+h+")";
+const ul=out.querySelector("ul");fl.forEach(f=>{const li=document.createElement("li");li.textContent=f;ul.appendChild(li)});
+if(!fl.length)ul.remove()}
+
+/* Kuis */
+const Q=[
+{f:"akademik-unsri@mail-verifikasi.xyz",t:"Akun SIMAK Anda akan diblokir dalam 1 jam. Klik tautan ini dan masukkan password untuk verifikasi.",a:true,w:"Penipuan: domain asing, ancaman waktu, dan meminta password."},
+{f:"no-reply@unsri.ac.id",t:"Jadwal ujian telah diperbarui. Lihat di portal resmi dengan login seperti biasa.",a:false,w:"Aman: dari domain resmi, tanpa permintaan password lewat tautan."},
+{f:"+62 812-0000-xxxx",t:"Selamat! Kamu menerima beasiswa Rp5 juta. Isi data KTM dan PIN m-banking untuk pencairan.",a:true,w:"Penipuan: hadiah tak diminta dan meminta PIN."},
+{f:"Kakak tingkat (nomor baru)",t:"Halo, ini aku. HP lama hilang. Tolong kirimkan kode OTP yang masuk ke nomormu ya, buat verifikasi grup angkatan.",a:true,w:"Penipuan: kode OTP bersifat rahasia dan tidak pernah boleh dibagikan, siapa pun yang meminta."},
+{f:"notifikasi@accounts.google.com",t:"Login baru terdeteksi di akunmu. Jika ini bukan kamu, buka aplikasi Google secara langsung dan periksa aktivitas keamanan.",a:false,w:"Aman: tidak meminta data, dan mengarahkan membuka aplikasi resmi, bukan tautan."}];
+let qi=0,sc=0;
+function dots(){return"<div class='dots'>"+Q.map((_,i)=>"<i class='"+(i<=qi?"on":"")+"'></i>").join("")+"</div>"}
+function showQ(){
+const q=Q[qi];
+if(!q){$("quiz").innerHTML="<h3>Skor kamu: "+sc+" dari "+Q.length+"</h3><p class='sub'>"+(sc===Q.length?"Sempurna. Kamu jeli membaca tanda-tandanya.":"Coba lagi dan perhatikan pengirim, tautan, serta permintaan data.")+"</p><div class='row'><button class='solid' data-a='reset'>Ulangi</button></div>";return}
+$("quiz").innerHTML=dots()+"<div class='msg'><small>Dari: "+q.f+"</small>"+q.t+"</div><div class='row' id='opts'><button data-a='1'>Penipuan</button><button data-a='0'>Aman</button></div><div class='fb' id='fb'></div>";
+}
+$("quiz").addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+if(a==="reset"){qi=0;sc=0;showQ()}
+else if(a==="next"){qi++;showQ()}
+else if(a==="1"||a==="0"){const q=Q[qi],ok=(a==="1")===q.a;if(ok)sc++;
+$("opts").querySelectorAll("button").forEach(x=>x.disabled=true);
+$("fb").style.color=ok?"var(--ok)":"var(--bad)";
+$("fb").innerHTML=(ok?"Benar. ":"Kurang tepat. ")+q.w+"<div class='row'><button class='solid' data-a='next'>Lanjut</button></div>"}});
+showQ();
+
+/* Checklist */
+const C=["Aktifkan verifikasi dua langkah di email kampus","Pakai password berbeda untuk tiap akun penting","Simpan password di pengelola password","Perbarui sistem operasi dan aplikasi","Cadangkan berkas tugas ke cloud (Google Drive)","Periksa alamat pengirim sebelum klik tautan"];
+let st={};
+try{st=JSON.parse(localStorage.getItem("ss-check")||"{}")}catch(e){}
+$("list").innerHTML=C.map((c,i)=>"<label class='check'><input type='checkbox' data-i='"+i+"'"+(st[i]?" checked":"")+"><span>"+c+"</span></label>").join("");
+function upd(){const n=Object.values(st).filter(Boolean).length;$("prog").textContent=n+" dari "+C.length+" selesai";
+$("arc").style.strokeDashoffset=213.6*(1-n/C.length);
+$("progmsg").textContent=n==C.length?"Semua selesai. Akunmu jauh lebih aman.":"Lanjutkan satu langkah lagi hari ini."}
+$("list").addEventListener("change",e=>{st[e.target.dataset.i]=e.target.checked;try{localStorage.setItem("ss-check",JSON.stringify(st))}catch(x){}upd()});
+requestAnimationFrame(()=>setTimeout(upd,300));
+</script>
+</body>
+</html>
